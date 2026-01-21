@@ -1,0 +1,26 @@
+import { Injectable } from '@nestjs/common';
+import { CreateDemucDto } from './dto/create-demuc.dto';
+import { UpdateDemucDto } from './dto/update-demuc.dto';
+
+@Injectable()
+export class DemucsService {
+  create(createDemucDto: CreateDemucDto) {
+    return 'This action adds a new demuc';
+  }
+
+  findAll() {
+    return `This action returns all demucs`;
+  }
+
+  findOne(id: number) {
+    return `This action returns a #${id} demuc`;
+  }
+
+  update(id: number, updateDemucDto: UpdateDemucDto) {
+    return `This action updates a #${id} demuc`;
+  }
+
+  remove(id: number) {
+    return `This action removes a #${id} demuc`;
+  }
+}
