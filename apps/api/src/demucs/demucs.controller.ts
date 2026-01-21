@@ -13,8 +13,9 @@ export class DemucsController {
   }
 
   @Get()
-  findAll() {
-    return this.demucsService.findAll();
+  async findAll() {
+    const data = await this.demucsService.getDemucsData();
+    return { message: data };
   }
 
   @Get(':id')

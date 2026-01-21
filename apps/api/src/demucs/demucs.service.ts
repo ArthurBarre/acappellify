@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { CreateDemucDto } from './dto/create-demuc.dto';
 import { UpdateDemucDto } from './dto/update-demuc.dto';
+import axios from 'axios';
+
+import { DEMUCS_BASE_URL } from '../constants';
 
 @Injectable()
 export class DemucsService {
@@ -22,5 +25,10 @@ export class DemucsService {
 
   remove(id: number) {
     return `This action removes a #${id} demuc`;
+  }
+
+  async getDemucsData() {
+    const { data } = await axios.get(DEMUCS_BASE_URL);
+    return data;
   }
 }
