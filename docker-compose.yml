@@ -23,13 +23,19 @@ services:
     ports:
       - "5432:5432"
 
-  demucs-worker: 
+  demucs-worker:
     build:
       context: ./apps/demucs-worker
-      target: builder
-    stop_signal: SIGINT
+      target: dev
     ports:
-      - '8000:8000'
+      - "8000:8000"
+    volumes:
+      - ./apps/demucs-worker:/app
+    working_dir: /app
+    environment:
+      - PYTHONUNBUFFERED=1
+
+
 
 volumes:
   db_data:

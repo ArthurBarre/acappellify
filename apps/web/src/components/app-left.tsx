@@ -1,9 +1,18 @@
 import FileInput from "./file-input"
+import { separateTrack } from "@/api/demucs"
 
 const LeftApp = () => {
 
   const handleFileChange = (e)=>{
-    console.log(e);
+    const file = e.target.files[0];
+    console.log("Fichier sélectionné :", file);
+    separateTrack({file})
+      .then((response)=>{
+        console.log("Réponse de la séparation :", response);
+      })
+      .catch((error)=>{
+        console.error("Erreur lors de la séparation :", error);
+      });
   }
 
   return(

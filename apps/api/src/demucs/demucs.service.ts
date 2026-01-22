@@ -1,14 +1,28 @@
 import { Injectable } from '@nestjs/common';
-import { CreateDemucDto } from './dto/create-demuc.dto';
-import { UpdateDemucDto } from './dto/update-demuc.dto';
 import axios from 'axios';
+import FormData from 'form-data';
+import { DEMUCS_BASE_URL } from '../constants';
 
 import { DEMUCS_BASE_URL } from '../constants';
 
 @Injectable()
 export class DemucsService {
-  create(createDemucDto: CreateDemucDto) {
-    return 'This action adds a new demuc';
+  async create(file: Express.Multer.File) {
+    const form = new FormData();
+
+    // IMPORTANT: on envoie le buffer comme fichier
+    form.append('file', file.buffer, {
+      filename: file.originalname,
+      contentType: file.mimetype,
+      knownLength: file.size,
+    });
+
+    const { data } = await axios.post(
+      `${DEMUCS_BASE_URL}/separate-audio`,
+      form,
+    );
+
+    return data;
   }
 
   findAll() {
@@ -28,7 +42,7 @@ export class DemucsService {
   }
 
   async getDemucsData() {
-    const { data } = await axios.get(DEMUCS_BASE_URL);
+    const { data } = await axios.get(`${DEMUCS_BASE_URL}/`);
     return data;
   }
 }

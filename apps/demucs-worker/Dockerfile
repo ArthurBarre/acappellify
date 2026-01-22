@@ -1,27 +1,19 @@
 # syntax=docker/dockerfile:1.4
-FROM --platform=$BUILDPLATFORM python:3.10-alpine AS builder
-
+FROM python:3.10-alpine AS base
 WORKDIR /app
 
-COPY requirements.txt /app
+COPY requirements.txt .
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip3 install -r requirements.txt
+    pip3 install --no-cache-dir -r requirements.txt
 
-COPY . /app
+COPY . .
 
-ENTRYPOINT ["python3"]
-CMD ["app.py"]
+# -------- DEV --------
+FROM base AS dev
+ENV PYTHONUNBUFFERED=1
+CMD ["watchmedo", "auto-restart", "--directory=.", "--pattern=*.py", "--recursive", "--", "python3", "app.py"]
 
-FROM builder as dev-envs
-
-RUN <<EOF
-apk update
-apk add git
-EOF
-
-RUN <<EOF
-addgroup -S docker
-adduser -S --shell /bin/bash --ingroup docker vscode
-EOF
-# install Docker tools (cli, buildx, compose)
-COPY --from=gloursdocker/docker / /
+# -------- PROD --------
+FROM base AS prod
+ENV PYTHONUNBUFFERED=1
+CMD ["python3", "app.py"]

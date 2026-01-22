@@ -1,4 +1,5 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseInterceptors, UploadedFile } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { DemucsService } from './demucs.service';
 import { CreateDemucDto } from './dto/create-demuc.dto';
 import { UpdateDemucDto } from './dto/update-demuc.dto';
@@ -8,8 +9,13 @@ export class DemucsController {
   constructor(private readonly demucsService: DemucsService) {}
 
   @Post()
-  create(@Body() createDemucDto: CreateDemucDto) {
-    return this.demucsService.create(createDemucDto);
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 200 * 1024 * 1024 }, // 200MB
+    }),
+  )
+  create(@UploadedFile() file: Express.Multer.File) {
+    return this.demucsService.create(file);
   }
 
   @Get()
