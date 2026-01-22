@@ -1,30 +1,32 @@
-from flask import Flask, request, jsonify
-
+from flask import Flask, flash, request, redirect, url_for
+from werkzeug.utils import secure_filename
+import os
 app = Flask(__name__)
+UPLOAD_FOLDER = '/app/uploads/'
 
 # Large enough, but not relevant here since the file is small
 app.config['MAX_CONTENT_LENGTH'] = 150 * 1024 * 1024  # 150 MB
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+ALLOWED_EXTENSIONS = {'m4a', 'pdf', 'png', 'jpg', 'jpeg', 'gif'}
+
+def allowed_file(filename):
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
 
 @app.route('/separate-audio', methods=['POST'])
 def separate_audio():
-    if 'file' not in request.files:
-        print("❌ No file in request.files")
-        return jsonify({"error": "No file part"}), 400
-
-    file = request.files['file']
-
-    if file.filename == '':
-        print("❌ Empty filename")
-        return jsonify({"error": "Empty filename"}), 400
-
-    # 👇 THIS is what we want to validate
-    print(f"✅ Received file: {file.filename}")
-
-    return jsonify({
-        "ok": True,
-        "filename": file.filename,
-        "content_type": file.content_type
-    }), 200
+    if request.method == 'POST':
+        if 'file' not in request.files:
+            return 'mo file'
+        file = request.files['file']
+        print(file.filename)
+        if file.filename == '':
+            return 'no file'
+        if file and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+            return 'file saved'
 
 
 @app.route('/test', methods=['POST'])
