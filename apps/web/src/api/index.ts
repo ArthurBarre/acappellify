@@ -3,7 +3,7 @@ import axios from "axios";
 export const http = axios.create({
   baseURL: "/api", // via nginx -> Nest
   withCredentials: false,
-  timeout: 60_000, // 60s (traitement long possible)
+  timeout: 10 * 60 * 1000, // 10 minutes
 });
 
 // Interceptor réponse (erreurs propres)
