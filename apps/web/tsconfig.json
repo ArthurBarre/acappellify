@@ -1,5 +1,14 @@
 {
   "extends": "tsconfig/nextjs.json",
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "jest.setup.js"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@/ui/*": ["../../packages/ui/components/ui/*"],
+      "@packages/ui/*": ["../../packages/ui/*"]
+    }
+  }
 }
+  
