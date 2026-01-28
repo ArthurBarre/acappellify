@@ -16,7 +16,7 @@ COPY . .
 # -------- DEV --------
 FROM base AS dev
 ENV PYTHONUNBUFFERED=1
-CMD ["watchmedo", "auto-restart", "--directory=.", "--pattern=*.py", "--recursive", "--ignore-patterns=separated/*;uploads/*", "--", "python3", "app.py"]
+CMD ["watchmedo", "auto-restart", "--directory=app", "--pattern=*.py", "--recursive", "--ignore-patterns=separated/*;uploads/*", "--", "python3", "app/app.py"]
 
 # -------- PROD --------
 FROM base AS prod

@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import axios from 'axios';
+
 import FormData from 'form-data';
 import { DEMUCS_BASE_URL } from '../constants';
-
-import { DEMUCS_BASE_URL } from '../constants';
+import { UpdateDemucDto } from './dto/update-demuc.dto';
+import { http } from '../config/axios';
 
 @Injectable()
 export class DemucsService {
@@ -17,11 +17,7 @@ export class DemucsService {
       knownLength: file.size,
     });
 
-    const { data } = await axios.post(
-      `${DEMUCS_BASE_URL}/separate-audio`,
-      form,
-    );
-
+    const { data } = await http.post(`${DEMUCS_BASE_URL}/separate-audio`, form);
     return data;
   }
 
@@ -34,6 +30,7 @@ export class DemucsService {
   }
 
   update(id: number, updateDemucDto: UpdateDemucDto) {
+    console.log(updateDemucDto);
     return `This action updates a #${id} demuc`;
   }
 
