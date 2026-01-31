@@ -1,4 +1,4 @@
-from flask import Flask, request, send_file, jsonify
+from flask import Flask, request, send_file, jsonify, abort
 from pathlib import Path
 from werkzeug.utils import secure_filename
 import demucs.separate
@@ -82,30 +82,85 @@ def separate_audio():
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(vocals_dst, arcname="vocals.mp3")
         z.write(inst_dst, arcname="instrumental.mp3")
-    print(jsonify({
-        "status": "processing_done",
-        "track_id": track_id,
-        "retrieve_url": f"/retrieve/{track_id}"
-    }))
     return jsonify({
         "status": "processing_done",
         "track_id": track_id,
     }), 200
 
 
-@app.route("/retrieve/<track_id>", methods=["GET"])
-def retrieve(track_id):
+@app.route("/download/<track_id>", methods=["GET"])
+def download(track_id: str):
     track_dir = Path(app.config["UPLOAD_FOLDER"]) / track_id
     zip_path = track_dir / f"{track_id}.zip"
 
-    if not zip_path.exists():
-        return {"error": "file not found"}, 404
+    if not track_dir.exists() or not zip_path.exists():
+        abort(404, description="file not found")
+
+    mp3_files = list(track_dir.glob("*.mp3"))
+
+    if not mp3_files:
+        abort(404, description="original mp3 not found")
+
+    original_mp3 = mp3_files[0]          # ex: babilone_nepal.mp3
+    download_name = f"{original_mp3.stem}.zip"  # babilone_nepal.zip
 
     return send_file(
         zip_path,
         as_attachment=True,
-        download_name=f"{track_id}.zip",
+        download_name=download_name,
         mimetype="application/zip"
+    )
+
+@app.route("/audio/<track_id>/vocals", methods=["GET"])
+def get_vocals(track_id: str):
+    track_dir = Path(app.config["UPLOAD_FOLDER"]) / track_id / "result"
+    file_path = track_dir / "vocals.mp3"
+    if not file_path.exists():
+        abort(404, description="file not found")
+
+    return send_file(
+        file_path,
+        mimetype="audio/mpeg",
+        as_attachment=False,
+        conditional=True,
+    )
+
+@app.route("/audio/<track_id>/instrumental", methods=["GET"])
+def get_instrumental(track_id: str):
+    track_dir = Path(app.config["UPLOAD_FOLDER"]) / track_id / "result"
+    file_path = track_dir / "instrumental.mp3"
+    if not file_path.exists():
+        abort(404, description="file not found")
+
+    return send_file(
+        file_path,
+        mimetype="audio/mpeg",
+        as_attachment=False,
+        conditional=True,
+    )
+
+from flask import abort, send_file
+from pathlib import Path
+
+@app.route("/audio/<track_id>", methods=["GET"])
+def get_original_audio(track_id: str):
+    track_dir = Path(app.config["UPLOAD_FOLDER"]) / track_id
+
+    if not track_dir.exists():
+        abort(404, description="track not found")
+
+    mp3_files = list(track_dir.glob("*.mp3"))
+
+    if not mp3_files:
+        abort(404, description="no mp3 found at track root")
+
+    file_path = mp3_files[0] 
+
+    return send_file(
+        file_path,
+        mimetype="audio/mpeg",
+        as_attachment=False,
+        conditional=True,
     )
 
 

@@ -2,16 +2,16 @@ import { useState } from 'react';
 import FileInput from "./file-input"
 import { separateTrack } from "@/api/demucs"
 import { Button } from "@/ui/button"
-import { useRouter } from 'next/router'
+// import { useRouter } from 'next/router'
 
 
 
 const LeftApp = () => {
+  // const router = useRouter()
   const [ file, setFile ] = useState(null)
   const [trackId, setTrackId] = useState("")
   const handleFileChange = (e)=>{
     const file = e.target.files[0];
-    console.log("Fichier sélectionné :", file);
     setFile(file)
    
   }
@@ -20,8 +20,8 @@ const LeftApp = () => {
     separateTrack({file})
       .then((response)=>{
         const { track_id } = response
-        // router.push(track_id)
         setTrackId(track_id)
+        // router.push(`/audio/${track_id}`);
         console.log("Réponse de la séparation :", response);
       })
       .catch((error)=>{

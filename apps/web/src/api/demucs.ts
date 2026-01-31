@@ -52,13 +52,31 @@ export async function separateTrack(params: {
 
 /**
  * GET /api/demucs/retrieve/:uuid
- * Récupérer les fichiers audio séparés
+ * Dowload les fichiers audio séparés
  */
-export async function retrieveSeparateAudio(uuid: string): Promise<SeparateResponse> {
+export async function downloadSeparateAudio(uuid: string): Promise<SeparateResponse> {
 
   const { data } = await http.get<SeparateResponse>(
-    `/demucs/retrieve/${uuid}`,
+    `/demucs/${uuid}`,
   );
 
   return data;
 }
+
+
+/**
+ * GET /api/demucs/retrieve/:uuid
+ * Retourner les fichiers audio séparés
+ */
+export async function retrieveSeparateAudio(uuid: string): Promise<SeparateResponse> {
+
+  const { data } = await http.get<SeparateResponse>(
+    `/demucs/${uuid}`,
+  );
+
+  return data;
+}
+
+
+
+
