@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["apps/web/src/*"],
+      "@/ui/*": ["packages/ui/components/ui/*"],
+      "@packages/ui/*": ["packages/ui/*"]
+    },
+    "target": "es2020",
+    "module": "esnext",
+    "moduleResolution": "node"
+  },
+  "exclude": [
+    "node_modules",
+    "**/node_modules",
+    "dist",
+    "**/dist",
+    ".next",
+    "**/.next"
+  ]
+}

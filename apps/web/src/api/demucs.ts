@@ -5,9 +5,7 @@ export type DemucsHealth = {
 };
 
 export type SeparateResponse = {
-  trackId: string;
-  vocalUrl: string;
-  instrumentalUrl: string;
+  track_id: string;
 };
 
 /**

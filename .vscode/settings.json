@@ -1,0 +1,57 @@
+{
+  // Indentation par défaut à 2 espaces
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+
+  // Configuration TypeScript pour l'autocomplétion
+  "typescript.preferences.autoImportFileExcludePatterns": [],
+  "typescript.suggest.paths": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "typescript.surveys.enabled": false,
+  "typescript.validate.enable": true,
+  "typescript.suggest.autoImports": true,
+  "javascript.suggest.autoImports": true,
+
+  // Configuration JavaScript
+  "javascript.suggest.paths": true,
+  "javascript.preferences.importModuleSpecifier": "relative",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+
+  // Active l'autocomplétion et les suggestions
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "on"
+  },
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.tabCompletion": "on",
+  "editor.wordBasedSuggestions": "matchingDocuments",
+  "editor.suggest.showWords": true,
+  "editor.suggest.localityBonus": true,
+  "editor.parameterHints.enabled": true,
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.inlineSuggest.enabled": true,
+
+  // Active les liens cliquables (Cmd + click)
+  "editor.links": true,
+  "editor.linkProtection": false,
+  "editor.gotoLocation.multipleDefinitions": "goto",
+  "editor.gotoLocation.multipleImplementations": "goto",
+  "editor.gotoLocation.multipleReferences": "goto",
+  "editor.gotoLocation.multipleTypeDefinitions": "goto",
+  
+  // Modifier clé pour le Cmd+click (par défaut c'est déjà Cmd sur Mac)
+  // "editor.multiCursorModifier": "ctrlCmd",
+
+  // Configuration pour les path aliases (@/*, etc.)
+  "path-intellisense.mappings": {
+    "@": "${workspaceFolder}/apps/web/src",
+    "@/ui": "${workspaceFolder}/packages/ui/components/ui",
+    "@packages/ui": "${workspaceFolder}/packages/ui"
+  }
+}

@@ -39,7 +39,7 @@ export class DemucsService {
   }
 
   async getDemucsData() {
-    const { data } = await axios.get(`${DEMUCS_BASE_URL}/`);
+    const { data } = await http.get(`${DEMUCS_BASE_URL}/`);
     return data;
   }
 }
