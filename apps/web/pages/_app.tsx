@@ -9,7 +9,7 @@ const syne = localFont({
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <main className={`bg-gray-900 text-white ${syne.className} flex flex-col items-center`}>
+    <main className={`min-h-screen bg-stone-950 text-white ${syne.className} flex flex-col items-center`}>
       <Header/>
       <Component {...pageProps} />
     </main>
