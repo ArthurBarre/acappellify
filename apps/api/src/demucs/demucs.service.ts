@@ -21,6 +21,40 @@ export class DemucsService {
     return data;
   }
 
+  async processTrack(uuid: string) {
+    const { data } = await http.post(`${DEMUCS_BASE_URL}/process/${uuid}`);
+    return data;
+  }
+
+  async getTrackStatus(uuid: string) {
+    const { data } = await http.get(`${DEMUCS_BASE_URL}/status/${uuid}`);
+    return data;
+  }
+
+  async downloadTrack(uuid: string) {
+    const response = await http.get(`${DEMUCS_BASE_URL}/download/${uuid}`, {
+      responseType: 'stream',
+    });
+    return response;
+  }
+
+  async getAudioFile(uuid: string, type?: 'vocals' | 'instrumental', headers?: any) {
+    const url = type 
+      ? `${DEMUCS_BASE_URL}/audio/${uuid}/${type}`
+      : `${DEMUCS_BASE_URL}/audio/${uuid}`;
+    
+    const requestHeaders: any = {};
+    if (headers?.range) {
+      requestHeaders['Range'] = headers.range;
+    }
+    
+    const response = await http.get(url, {
+      responseType: 'stream',
+      headers: requestHeaders,
+    });
+    return response;
+  }
+
   findAll() {
     return `This action returns all demucs`;
   }

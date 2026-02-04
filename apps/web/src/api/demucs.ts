@@ -18,15 +18,11 @@ export async function getDemucsHealth(): Promise<DemucsHealth> {
 
 /**
  * POST /api/demucs/separate
- * Upload audio + séparation
+ * Upload audio - retourne l'UUID immédiatement
  */
-export async function separateTrack(params: {
-  file: File;
-  baseName?: string;
-}): Promise<SeparateResponse> {
+export async function separateTrack(file: File): Promise<SeparateResponse> {
   const form = new FormData();
-  form.append("file", params.file);
-  if (params.baseName) form.append("baseName", params.baseName);
+  form.append("file", file);
 
   const { data } = await http.post<SeparateResponse>(
     "/demucs/",
@@ -46,7 +42,23 @@ export async function separateTrack(params: {
   return data;
 }
 
+/**
+ * POST /api/demucs/process/:uuid
+ * Lance le traitement de séparation audio
+ */
+export async function processTrack(uuid: string): Promise<{ status: string; track_id: string }> {
+  const { data } = await http.post(`/demucs/process/${uuid}`);
+  return data;
+}
 
+/**
+ * GET /api/demucs/status/:uuid
+ * Vérifie le statut du traitement
+ */
+export async function getTrackStatus(uuid: string) {
+  const { data } = await http.get(`/demucs/status/${uuid}`);
+  return data as { status: "pending" | "completed"; track_id: string, original_name: string };
+}
 
 /**
  * GET /api/demucs/retrieve/:uuid
